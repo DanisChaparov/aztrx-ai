@@ -1,0 +1,10 @@
+{
+  "name": "Aztrx AI",
+  "short_name": "Aztrx",
+  "description": "Сфоткай задание и получи решение как в тетради",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#1f3fa8",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

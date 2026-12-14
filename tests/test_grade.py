@@ -50,3 +50,8 @@ def test_unit_powers_are_not_numbers():
     assert vals("V = 144 см³") == [144.0]
     assert vals(r"a = 2\ \text{м/с}^2") == [2.0]
     assert not check("Ответ: a = 20 м/с²", [2])
+
+
+def test_latex_spaces():
+    assert vals(r"$1\,600\,000$ см") == [1600000.0]
+    assert vals(r"$6{,}4$") == [6.4]

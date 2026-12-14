@@ -46,6 +46,7 @@ def _normalise(s: str) -> str:
     s = re.sub(r"\\(?:text|mathrm|operatorname)\{([^{}]*)\}", r" \1 ", s)
     s = re.sub(r"(?<=[A-Za-zА-Яа-яЁё])\s*\^\s*\{?-?\d+\}?", "", s)  # м/с^2 in LaTeX
     s = s.replace("\\cdot", "·").replace("\\times", "·").replace("×", "·").replace("*", "·")
+    s = re.sub(r"\\[,;:! ]", " ", s)                      # LaTeX spaces: 250\,000
     s = s.replace("{", "").replace("}", "").replace("$", " ").replace("\\", " ")
     s = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", s)          # 672 000 -> 672000
     s = re.sub(r"(?<=\d),(?=\d)", ".", s)                   # 2,7 -> 2.7
