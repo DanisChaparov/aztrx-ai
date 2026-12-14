@@ -56,6 +56,10 @@ class SolveIn(BaseModel):
     mode: str = "solve"       # solve | check (check the student's own solution)
 
 
+class FeedbackIn(BaseModel):
+    ok: bool
+
+
 class AskIn(BaseModel):
     task: str = Field(max_length=MAX_TEXT)
     solution: str = Field(max_length=20000)
@@ -68,7 +72,7 @@ def create_app(llm: LLM | None = None) -> FastAPI:
     limit = RateLimit(int(os.getenv("AZTRX_RATE_PER_HOUR", "60")))
     gate = asyncio.Semaphore(int(os.getenv("AZTRX_CONCURRENCY", "2")))
     trust_proxy = os.getenv("AZTRX_TRUST_PROXY") == "1"
-    counters = {"read": 0, "solve": 0, "ask": 0, "started": time.time()}
+    counters = {"read": 0, "solve": 0, "ask": 0, "good": 0, "bad": 0, "started": time.time()}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -155,6 +159,13 @@ def create_app(llm: LLM | None = None) -> FastAPI:
         check_rate(req)
         counters["ask"] += 1
         return sse(stream_followup(state["llm"], body.task, body.solution, body.history, body.question))
+
+    @app.post("/api/feedback")
+    async def feedback(req: Request, body: FeedbackIn):
+        # only a counter: no task text, no photo, no IP is kept
+        check_rate(req)
+        counters["good" if body.ok else "bad"] += 1
+        return {"ok": True}
 
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):

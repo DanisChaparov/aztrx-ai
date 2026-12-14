@@ -84,3 +84,9 @@ def test_index_and_health():
         assert "Aztrx" in c.get("/").text
         assert c.get("/health").json()["ok"] is True
         assert c.get("/static/manifest.webmanifest").status_code == 200
+
+
+def test_feedback_counts_only():
+    with client() as c:
+        assert c.post("/api/feedback", json={"ok": False}).status_code == 200
+        assert c.get("/health").json()["served"]["bad"] == 1

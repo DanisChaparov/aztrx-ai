@@ -209,6 +209,8 @@ const T = {
     explainQ: "Объясни решение подробнее и проще, как для ученика, который пропустил эту тему.",
     similarQ: "Придумай похожую задачу с другими числами, сначала дай условие, а решение спрячь после строки «Решение:».",
     shorterQ: "Дай только краткий ответ.",
+    good: "Понятно", bad: "Есть ошибка",
+    badQ: "Мне кажется, в решении ошибка. Проверь заново каждый шаг и все вычисления и, если нужно, исправь решение.",
   },
   kk: {
     tag: "мектепке",
@@ -231,6 +233,8 @@ const T = {
     explainQ: "Шешімді оқушыға арнап толығырақ және қарапайым түсіндір.",
     similarQ: "Басқа сандармен ұқсас есеп құрастыр, алдымен шартын бер, шешімін «Шешуі:» жолынан кейін жаз.",
     shorterQ: "Тек қысқа жауабын бер.",
+    good: "Түсінікті", bad: "Қате бар",
+    badQ: "Шешімде қате бар сияқты. Әр қадамды және есептеулерді қайта тексеріп, қажет болса түзет.",
   },
 };
 
@@ -359,7 +363,15 @@ function setChips(on) {
   add(t("copy"), async (e) => {
     try { await navigator.clipboard.writeText(S.solution); e.target.textContent = t("copied"); } catch (er) {}
   });
+  add("👍 " + t("good"), (e) => vote(true, e.target));
+  add("👎 " + t("bad"), (e) => vote(false, e.target));
   add(t("again"), reset);
+}
+
+async function vote(ok, el) {
+  try { await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ok }) }); } catch (e) {}
+  [...$("chips").children].forEach((b) => { if (b.textContent.startsWith("👍") || b.textContent.startsWith("👎")) b.remove(); });
+  if (!ok) ask(t("badQ"), t("bad"));
 }
 
 // ---------- flow
