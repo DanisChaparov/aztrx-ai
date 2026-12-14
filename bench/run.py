@@ -28,7 +28,8 @@ RES = ROOT / "bench" / "results"
 
 
 def load(split):
-    with open(DATA / f"gold_{split}.jsonl", encoding="utf-8") as f:
+    name = split if split.startswith("hard") else f"gold_{split}"
+    with open(DATA / f"{name}.jsonl", encoding="utf-8") as f:
         return [json.loads(line) for line in f]
 
 
@@ -103,7 +104,7 @@ async def run(split, strategy, tag, limit, photos=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "hard_dev", "hard_test"])
     ap.add_argument("--strategy", nargs="+", default=["aztrx"])
     ap.add_argument("--tag", default="")
     ap.add_argument("--limit", type=int, default=0)
