@@ -7,3 +7,4 @@ bench/data/photos/
 *.log
 .env
 web/_*
+.tools/
