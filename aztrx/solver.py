@@ -20,6 +20,9 @@ from .prompts import CHAT_SYSTEM, READ_SYSTEM, SOLVE_SYSTEM
 
 MAX_SIDE = 1600
 DEFAULT_STRATEGY = "aztrx"
+# an answer longer than this is the model going in circles; at ~27 tokens/s it is already ~2 minutes
+MAX_TOKENS = 3000
+MAX_THINK_TOKENS = 8000
 
 
 @dataclass
@@ -62,14 +65,32 @@ def answer_key(text: str) -> tuple | None:
     return tuple(sorted(float(f"{v:.3g}") for v in vals))
 
 
+FINISH = ("Решение оборвалось, не дойдя до ответа. Не повторяй уже написанное: коротко доведи решение до конца "
+          "и обязательно запиши итог строкой **Ответ:**.")
+
+
+async def finish(llm: LLM, msgs: list[Message], draft: str) -> str:
+    """A write-up cut off by the length cap gets one short pass to reach its answer."""
+    if answer_section(draft) is not None:
+        return draft
+    tail = await llm.complete(msgs + [Message("assistant", draft), Message("user", FINISH)],
+                              think=False, temperature=0.2, max_tokens=1200)
+    return draft.rstrip() + "\n\n" + tail.strip()
+
+
 async def solve(llm: LLM, task: str, strategy: str = DEFAULT_STRATEGY, image: bytes | None = None) -> Solution:
     msgs = solve_messages(task, strategy, image)
-    if strategy in ("plain", "aztrx"):
-        return Solution(await llm.complete(msgs, think=False, temperature=0.2))
+    if strategy == "plain":
+        return Solution(await llm.complete(msgs, think=False, temperature=0.2, max_tokens=MAX_TOKENS))
+    if strategy == "aztrx":
+        draft = await llm.complete(msgs, think=False, temperature=0.2, max_tokens=MAX_TOKENS)
+        return Solution(await finish(llm, msgs, draft))
     if strategy == "aztrx-think":
-        return Solution(await llm.complete(msgs, think=True, temperature=0.2))
+        return Solution(await llm.complete(msgs, think=True, temperature=0.2, max_tokens=MAX_THINK_TOKENS))
     if strategy == "aztrx-vote":
-        drafts = [await llm.complete(msgs, think=False, temperature=0.2 if i == 0 else 0.8) for i in range(3)]
+        drafts = [await finish(llm, msgs, await llm.complete(msgs, think=False, temperature=0.2 if i == 0 else 0.8,
+                                                              max_tokens=MAX_TOKENS))
+                  for i in range(3)]
         return pick_majority(drafts)
     raise ValueError(f"unknown strategy {strategy}")
 
@@ -89,7 +110,7 @@ def pick_majority(drafts: list[str]) -> Solution:
 async def stream_solution(llm: LLM, task: str, image: bytes | None = None, system: str | None = None):
     """Streams the default single-pass solution for the web app."""
     msgs = [Message("system", system or SOLVE_SYSTEM), Message("user", task, [prepare_image(image)] if image else [])]
-    async for kind, text in llm.stream(msgs, think=False, temperature=0.2):
+    async for kind, text in llm.stream(msgs, think=False, temperature=0.2, max_tokens=MAX_TOKENS):
         yield kind, text
 
 
@@ -99,7 +120,7 @@ async def stream_followup(llm: LLM, task: str, solution: str, history: list[dict
         if h.get("role") in ("user", "assistant") and isinstance(h.get("content"), str):
             msgs.append(Message(h["role"], h["content"][:4000]))
     msgs.append(Message("user", question))
-    async for kind, text in llm.stream(msgs, think=False, temperature=0.3):
+    async for kind, text in llm.stream(msgs, think=False, temperature=0.3, max_tokens=MAX_TOKENS):
         yield kind, text
 
 

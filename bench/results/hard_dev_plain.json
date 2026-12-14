@@ -1,0 +1,68 @@
+{
+ "split": "hard_dev",
+ "strategy": "plain",
+ "tag": "",
+ "photos": false,
+ "model": "qwen3.5:9b",
+ "results": {
+  "all": {
+   "n": 24,
+   "accuracy": 0.958,
+   "format": 0.708,
+   "mean_seconds": 52.4,
+   "solved_and_formatted": 0.667
+  },
+  "Intermediate Algebra": {
+   "n": 6,
+   "accuracy": 0.833,
+   "format": 0.667
+  },
+  "example": {
+   "n": 24,
+   "accuracy": 0.958,
+   "format": 0.708
+  },
+  "lang:ru": {
+   "n": 24,
+   "accuracy": 0.958,
+   "format": 0.708
+  },
+  "Geometry": {
+   "n": 4,
+   "accuracy": 1.0,
+   "format": 0.75
+  },
+  "Prealgebra": {
+   "n": 4,
+   "accuracy": 1.0,
+   "format": 0.5
+  },
+  "Number Theory": {
+   "n": 4,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "Precalculus": {
+   "n": 2,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "Algebra": {
+   "n": 4,
+   "accuracy": 1.0,
+   "format": 0.5
+  }
+ },
+ "wrong": [
+  "intermediate_algebra/1197"
+ ],
+ "unformatted": [
+  "geometry/477",
+  "intermediate_algebra/1300",
+  "prealgebra/993",
+  "algebra/2064",
+  "prealgebra/2037",
+  "algebra/776",
+  "intermediate_algebra/2152"
+ ]
+}
