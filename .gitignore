@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+bench/results/raw/
+bench/data/photos/
+*.log
+.env
