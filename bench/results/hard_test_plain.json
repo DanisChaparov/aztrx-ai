@@ -1,0 +1,82 @@
+{
+ "split": "hard_test",
+ "strategy": "plain",
+ "tag": "",
+ "photos": false,
+ "model": "qwen3.5:9b",
+ "results": {
+  "all": {
+   "n": 56,
+   "accuracy": 0.839,
+   "format": 0.857,
+   "mean_seconds": 47.6,
+   "solved_and_formatted": 0.786
+  },
+  "Intermediate Algebra": {
+   "n": 12,
+   "accuracy": 0.583,
+   "format": 0.667
+  },
+  "example": {
+   "n": 56,
+   "accuracy": 0.839,
+   "format": 0.857
+  },
+  "lang:ru": {
+   "n": 56,
+   "accuracy": 0.839,
+   "format": 0.857
+  },
+  "Prealgebra": {
+   "n": 8,
+   "accuracy": 0.875,
+   "format": 0.875
+  },
+  "Number Theory": {
+   "n": 8,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "Precalculus": {
+   "n": 4,
+   "accuracy": 0.75,
+   "format": 0.75
+  },
+  "Counting & Probability": {
+   "n": 8,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "Algebra": {
+   "n": 15,
+   "accuracy": 0.933,
+   "format": 0.867
+  },
+  "Geometry": {
+   "n": 1,
+   "accuracy": 0.0,
+   "format": 1.0
+  }
+ },
+ "wrong": [
+  "precalculus/1146",
+  "intermediate_algebra/1544",
+  "prealgebra/2066",
+  "intermediate_algebra/1279",
+  "intermediate_algebra/955",
+  "intermediate_algebra/2022",
+  "geometry/817",
+  "intermediate_algebra/966",
+  "algebra/2517"
+ ],
+ "unformatted": [
+  "precalculus/1146",
+  "prealgebra/2066",
+  "intermediate_algebra/1279",
+  "algebra/2570",
+  "intermediate_algebra/955",
+  "intermediate_algebra/2022",
+  "algebra/1960",
+  "intermediate_algebra/607"
+ ]
+}

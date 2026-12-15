@@ -1,0 +1,83 @@
+{
+ "split": "test",
+ "strategy": "aztrx",
+ "tag": "",
+ "photos": true,
+ "model": "qwen3.5:9b",
+ "results": {
+  "all": {
+   "n": 94,
+   "accuracy": 1.0,
+   "format": 1.0,
+   "mean_seconds": 17.6,
+   "solved_and_formatted": 1.0
+  },
+  "математика": {
+   "n": 9,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "task": {
+   "n": 63,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "lang:ru": {
+   "n": 91,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "example": {
+   "n": 31,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "алгебра": {
+   "n": 20,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "вероятность": {
+   "n": 4,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "геометрия": {
+   "n": 11,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "физика": {
+   "n": 28,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "химия": {
+   "n": 12,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "информатика": {
+   "n": 6,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "биология": {
+   "n": 3,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "география": {
+   "n": 1,
+   "accuracy": 1.0,
+   "format": 1.0
+  },
+  "lang:kk": {
+   "n": 3,
+   "accuracy": 1.0,
+   "format": 1.0
+  }
+ },
+ "wrong": [],
+ "unformatted": []
+}
